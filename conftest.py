@@ -14,9 +14,9 @@ def courier():
             delete_courier(courier_id)
             
 @pytest.fixture
-def order():
-    response = requests.post(f"{BASE_URL}/api/v1/orders", json=create_order)
-    track = response.json()["track"] if response.status_code == 201 else None
+def order(color):
+    response = requests.post(f"{BASE_URL}/api/v1/orders", json=color)
+    track = response if response.status_code == 201 else None
     yield track
     if track:
         cancel_order(track)
